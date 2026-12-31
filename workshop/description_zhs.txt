@@ -1,0 +1,22 @@
+《杀戮尖塔 2》故障机器人罕见技能牌「同步」回调模组。
+
+本模组直接在原版卡牌上修改，不新增卡牌 ID、不禁用旧卡，存档、图鉴、卡牌统计与社区数据均可正常识别。
+
+[b]可选回调版本[/b]（在模组设置中自由切换，立即生效）：
+[b]v0.110 Beta（默认）[/b]：每有一种不同的充能球，本回合获得 2（升级后 3）点集中，不消耗。即 v0.111.0 削弱前的版本。
+[b]v0.104 时期[/b]：每有一种不同的充能球，本回合获得 2 点集中并消耗；升级后不消耗、数值不变（升级仅移除消耗）。
+[b]原版（v0.111.1+）[/b]：每有一种不同的充能球，本回合获得 1（升级后 2）点集中，不消耗。
+
+[b]设置方法[/b]：
+- 已安装 BaseLib：主菜单 / 设置 → Mod Config → Synchronize Revert → 「回调版本」下拉框选择。
+- 无框架依赖：编辑 %AppData%\SlayTheSpire2\mod_configs\SynchronizeRevert.cfg 中的 "CallbackVersion"（可选 V0_110 / V0_104 / Vanilla），保存后自动生效。
+
+[b]兼容性[/b]：
+- 零框架依赖，仅使用游戏自带程序集；BaseLib 设置菜单为可选运行时注册。
+- 多层守卫直接校正原版卡牌数值，兼容存档载入、升级与附魔。
+- 完全不拦截遗物模型或统计字段，与 StatTheRelics、RelicLedger、RelicTracker、StatsTheSpire 等遗物数据统计模组互不冲突。
+- 17 种语言卡面描述通过原版动态变量自动更新，不覆盖本地化文本。
+
+[b]安装[/b]：将 SynchronizeRevert.dll、SynchronizeRevert.json、SynchronizeRevert.pck 放入游戏目录 mods\SynchronizeRevert\；最低游戏版本 v0.115.0。
+
+源码与问题反馈：https://github.com/tylvn/synchronize-revert
