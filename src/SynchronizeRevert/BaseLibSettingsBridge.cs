@@ -70,17 +70,24 @@ internal static class BaseLibSettingsBridge
     private static void Register(Assembly baseLib)
     {
         Type? simpleConfig = baseLib.GetType("BaseLib.Config.SimpleModConfig", throwOnError: false);
+        Type? modConfig = baseLib.GetType("BaseLib.Config.ModConfig", throwOnError: false);
         Type? registry = baseLib.GetType("BaseLib.Config.ModConfigRegistry", throwOnError: false);
-        ConstructorInfo? baseCtor = simpleConfig?.GetConstructor(
+        // Constructors are not inherited by reflection: ModConfig declares the string overload.
+        ConstructorInfo? baseCtor = modConfig?.GetConstructor(
             BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance,
             null,
             new[] { typeof(string) },
-            null);
+            null)
+            ?? simpleConfig?.GetConstructor(
+                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance,
+                null,
+                new[] { typeof(string) },
+                null);
         MethodInfo? register = registry?.GetMethod(
             "Register",
             BindingFlags.Public | BindingFlags.Static,
             null,
-            new[] { typeof(string), baseLib.GetType("BaseLib.Config.ModConfig", throwOnError: false) ?? typeof(object) },
+            new[] { typeof(string), modConfig ?? typeof(object) },
             null);
 
         if (simpleConfig == null || baseCtor == null || registry == null || register == null)

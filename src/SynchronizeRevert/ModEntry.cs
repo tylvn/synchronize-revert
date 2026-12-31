@@ -45,7 +45,9 @@ public static class ModEntry
 
         Apply("OnUpgradeGuard", delegate
         {
-            Patch(harmony, RequireMethod(SynchronizeCardType!, "OnUpgrade"), "OnUpgradePrefix", prefix: true, postfix: true);
+            MethodInfo onUpgrade = RequireMethod(SynchronizeCardType!, "OnUpgrade");
+            Patch(harmony, onUpgrade, "OnUpgradePrefix", prefix: true, postfix: false);
+            Patch(harmony, onUpgrade, "OnUpgradePostfix", prefix: false, postfix: true);
         }, active, failed);
 
         Apply("UpgradeInternalGuard", delegate
@@ -139,8 +141,15 @@ public static class ModEntry
 
     private static MethodInfo RequireMethod(Type type, string methodName)
     {
-        return type.GetMethod(methodName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Type.EmptyTypes, null)
-            ?? throw new MissingMethodException(type.Name + "." + methodName + " was not found");
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        MethodInfo? exact = type.GetMethod(methodName, flags, null, Type.EmptyTypes, null);
+        if (exact != null)
+        {
+            return exact;
+        }
+
+        MethodInfo? named = type.GetMethods(flags).FirstOrDefault(m => m.Name == methodName);
+        return named ?? throw new MissingMethodException(type.Name + "." + methodName + " was not found");
     }
 
     private static Type? FindSynchronizeType()
