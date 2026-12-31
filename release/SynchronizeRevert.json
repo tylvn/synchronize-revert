@@ -1,0 +1,11 @@
+{
+  "id": "SynchronizeRevert",
+  "name": "Synchronize Revert (同步回调)",
+  "author": "tylvn",
+  "version": "1.0.0",
+  "description": "Reverts the Defect uncommon skill card Synchronize in place with settings-selectable historical versions: v0.110 Beta 2(3) Focus/no Exhaust, v0.104 2 Focus + Exhaust (upgrade removes Exhaust), or Vanilla 1(2). No new card IDs, no framework dependency, optional BaseLib settings dropdown, compatible with relic stat/tracking mods (StatTheRelics, RelicLedger, RelicTracker).",
+  "has_dll": true,
+  "has_pck": true,
+  "affects_gameplay": true,
+  "min_game_version": "0.115.0"
+}

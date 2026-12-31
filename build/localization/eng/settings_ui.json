@@ -1,0 +1,9 @@
+{
+  "SYNCHRONIZEREVERT.mod_name": "Synchronize Revert",
+  "SYNCHRONIZEREVERT.mod_title": "Synchronize Revert",
+  "SYNCHRONIZEREVERT-CALLBACK_VERSION.title": "Callback version",
+  "SYNCHRONIZEREVERT-CALLBACK_VERSION.hover.desc": "Choose which historical version of the Defect card Synchronize to play. Changes apply immediately and modify the vanilla card in place (no new card IDs, no duplicate cards).",
+  "SYNCHRONIZEREVERT-CALLBACK_VERSION.V0_110": "v0.110 Beta — 2(3) Focus, no Exhaust",
+  "SYNCHRONIZEREVERT-CALLBACK_VERSION.V0_104": "v0.104 Era — 2 Focus + Exhaust (+ removes Exhaust)",
+  "SYNCHRONIZEREVERT-CALLBACK_VERSION.Vanilla": "Vanilla (v0.111.1+) — 1(2) Focus, no Exhaust"
+}

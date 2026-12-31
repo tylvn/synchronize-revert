@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>SynchronizeRevert</AssemblyName>
+    <RootNamespace>SynchronizeRevert</RootNamespace>
+    <Version>1.0.0</Version>
+    <AssemblyTitle>SynchronizeRevert</AssemblyTitle>
+    <AssemblyCompany>SynchronizeRevert</AssemblyCompany>
+    <Product>SynchronizeRevert</Product>
+    <Description>In-place, settings-selectable callback versions of the Defect card Synchronize for Slay the Spire 2.</Description>
+    <Sts2RefDir Condition="'$(Sts2RefDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64</Sts2RefDir>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="sts2">
+      <HintPath>$(Sts2RefDir)\sts2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(Sts2RefDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GodotSharp">
+      <HintPath>$(Sts2RefDir)\GodotSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

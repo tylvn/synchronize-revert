@@ -1,0 +1,9 @@
+{
+  "SYNCHRONIZEREVERT.mod_name": "同步回调",
+  "SYNCHRONIZEREVERT.mod_title": "同步回调",
+  "SYNCHRONIZEREVERT-CALLBACK_VERSION.title": "回调版本",
+  "SYNCHRONIZEREVERT-CALLBACK_VERSION.hover.desc": "选择故障机器人罕见技能牌「同步」的历史版本。切换后立即生效，直接修改原卡牌，不新增卡牌 ID，也不会产生重复卡牌。",
+  "SYNCHRONIZEREVERT-CALLBACK_VERSION.V0_110": "v0.110 Beta — 2(3) 集中，不消耗",
+  "SYNCHRONIZEREVERT-CALLBACK_VERSION.V0_104": "v0.104 时期 — 2 集中并消耗（升级移除消耗）",
+  "SYNCHRONIZEREVERT-CALLBACK_VERSION.Vanilla": "原版（v0.111.1+）— 1(2) 集中，不消耗"
+}
